@@ -1,0 +1,72 @@
+
+CREATE DATABASE student_db;
+USE student_db;
+
+
+CREATE TABLE students (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100),
+    age INT,
+    course VARCHAR(100),
+    marks INT
+);
+
+INSERT INTO students (name, age, course, marks) VALUES
+('Dhivyesh', 21, 'Computer Science', 85),
+('Ravi', 22, 'Information Technology', 78),
+('Meena', 20, 'AI & DS', 91),
+('Arjun', 23, 'Cyber Security', 88),
+('Priya', 21, 'Computer Science', 95);
+
+
+SELECT * FROM students;
+SELECT name, course FROM students;
+SELECT * FROM students WHERE age > 21;
+SELECT * FROM students WHERE course = 'Computer Science';
+
+
+UPDATE students SET marks = 90 WHERE name = 'Ravi';
+
+
+DELETE FROM students WHERE id = 2;
+
+
+SELECT * FROM students WHERE name LIKE 'D%';
+SELECT * FROM students WHERE marks BETWEEN 80 AND 95;
+SELECT * FROM students WHERE course IN ('AI & DS', 'Cyber Security');
+
+
+SELECT * FROM students ORDER BY marks DESC;
+SELECT * FROM students ORDER BY name ASC LIMIT 3;
+
+
+SELECT COUNT(*) AS total_students FROM students;
+SELECT AVG(marks) AS average_marks FROM students;
+SELECT MAX(marks) AS top_marks, MIN(marks) AS lowest_marks FROM students;
+
+
+SELECT course, AVG(marks) AS avg_marks
+FROM students
+GROUP BY course
+HAVING avg_marks > 80;
+
+
+CREATE TABLE courses (
+    course_id INT PRIMARY KEY AUTO_INCREMENT,
+    course_name VARCHAR(100)
+);
+
+INSERT INTO courses (course_name) VALUES
+('Computer Science'), ('Information Technology'), ('AI & DS'), ('Cyber Security');
+
+SELECT s.name, s.marks, c.course_name
+FROM students s
+JOIN courses c ON s.course = c.course_name;
+
+ALTER TABLE students ADD email VARCHAR(100);
+ALTER TABLE students MODIFY COLUMN course VARCHAR(150);
+ALTER TABLE students DROP COLUMN email;
+
+
+DROP TABLE students;
+DROP DATABASE student_db;
